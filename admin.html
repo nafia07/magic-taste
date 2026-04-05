@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — Bookings — Magic Shop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg">
+    <header class="site-nav">
+      <a href="index.html">Magic Shop</a>
+      <nav class="links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="admin.html" class="nav-admin" aria-current="page">Admin</a>
+      </nav>
+    </header>
+    <h1 class="page-title">Bookings admin</h1>
+    <main class="admin-main">
+      <section id="firebase-setup" class="card admin-setup-card" hidden>
+        <h2 style="margin-top:0;">Connect Firebase (first time)</h2>
+        <ol class="setup-steps">
+          <li>Open <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase Console</a> → your project → ⚙️ <strong>Project settings</strong>.</li>
+          <li>Under <strong>Your apps</strong>, pick the web app (or add one). Copy the <code>firebaseConfig</code> object.</li>
+          <li>Paste it below and click <strong>Save &amp; reload</strong>. Then enable <strong>Firestore</strong>, <strong>Authentication → Email/Password</strong>, and publish <strong>firestore.rules</strong> (same admin email as in the rules file).</li>
+        </ol>
+        <div id="setup-error" class="form-alert" role="alert" hidden></div>
+        <p id="setup-success" class="form-alert form-alert--info" hidden></p>
+        <div class="form-group">
+          <label for="firebase-config-paste">Firebase config (JSON)</label>
+          <textarea id="firebase-config-paste" class="setup-textarea" rows="8" spellcheck="false" placeholder='{ "apiKey": "...", "authDomain": "...", ... }'></textarea>
+        </div>
+        <div class="setup-actions">
+          <button type="button" class="btn" id="btn-save-firebase-config">Save &amp; reload</button>
+          <button type="button" class="btn btn-secondary" id="btn-clear-firebase-config">Remove saved config</button>
+        </div>
+      </section>
+
+      <section id="login-section" class="card admin-card">
+        <h2 style="margin-top:0;">Sign in</h2>
+        <p class="admin-hint">Use the admin email you created in Firebase Authentication.</p>
+        <div id="login-error" class="form-alert" role="alert" hidden></div>
+        <form id="admin-login-form">
+          <div class="form-group">
+            <label for="admin-email">Email</label>
+            <input id="admin-email" type="email" autocomplete="username" required>
+          </div>
+          <div class="form-group">
+            <label for="admin-password">Password</label>
+            <input id="admin-password" type="password" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn">Sign in</button>
+        </form>
+      </section>
+
+      <section id="admin-section" class="admin-panel" hidden>
+        <div class="admin-toolbar card">
+          <p class="admin-signed-in">
+            Signed in as <strong id="admin-user-label"></strong>
+          </p>
+          <div class="admin-actions">
+            <button type="button" class="btn btn-secondary" id="btn-refresh">Refresh</button>
+            <button type="button" class="btn btn-secondary" id="btn-sign-out">Sign out</button>
+          </div>
+        </div>
+        <p id="load-status" class="form-alert form-alert--info" hidden></p>
+        <div class="table-scroll card admin-table-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Guests</th>
+                <th>Table</th>
+                <th>Booked at</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-init.js"></script>
+  <script>
+    (function () {
+      if (!window.__FIREBASE_READY__) return;
+      firebase.auth().onAuthStateChanged(function (user) {
+        var el = document.getElementById("admin-user-label");
+        if (el && user && user.email) el.textContent = user.email;
+      });
+    })();
+  </script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

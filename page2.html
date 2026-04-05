@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reserve a table at Magic Shop.">
+  <title>Reserve your table — Magic Shop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg">
+    <header class="site-nav">
+      <a href="index.html">Magic Shop</a>
+      <nav class="links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="admin.html" class="nav-admin">Admin</a>
+      </nav>
+    </header>
+    <h1 class="page-title">Reserve your table</h1>
+    <main>
+      <form id="booking-form" class="card">
+        <div id="form-error" class="form-alert" role="alert" hidden></div>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="e.g. 555-0100">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+        <div class="form-group">
+          <label for="time">Time</label>
+          <input id="time" name="time" type="time" required>
+        </div>
+        <div class="form-group">
+          <label for="guests">Number of guests</label>
+          <input id="guests" name="guests" type="number" min="1" max="20" value="2" required>
+        </div>
+        <fieldset class="fieldset-table">
+          <legend>Table size</legend>
+          <div class="radio-row">
+            <input type="radio" id="size-s" name="table_size" value="small" required>
+            <label for="size-s">Small (1–2 people)</label>
+          </div>
+          <div class="radio-row">
+            <input type="radio" id="size-m" name="table_size" value="medium">
+            <label for="size-m">Medium (3–4 people)</label>
+          </div>
+          <div class="radio-row">
+            <input type="radio" id="size-l" name="table_size" value="large">
+            <label for="size-l">Large (5+ people)</label>
+          </div>
+        </fieldset>
+        <p class="hours">Open daily from 10:00 AM to 9:00 PM.</p>
+        <div class="form-group">
+          <label for="notes">Special requests (optional)</label>
+          <textarea id="notes" name="notes" placeholder="Allergies, occasion, seating preference…"></textarea>
+        </div>
+        <button type="submit" class="btn">Continue to payment</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-init.js"></script>
+  <script src="js/booking-form.js"></script>
+</body>
+</html>

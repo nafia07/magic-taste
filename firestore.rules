@@ -1,0 +1,39 @@
+rules_version = '2';
+
+// Deploy: Firebase Console → Firestore → Rules, or: firebase deploy --only firestore:rules
+// Replace 'your-admin@example.com' with the same email you added under Authentication → Users.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'your-admin@example.com';
+    }
+
+    match /bookings/{bookingId} {
+      allow create: if
+        request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() < 200
+        && request.resource.data.email is string
+        && request.resource.data.email.size() > 0
+        && request.resource.data.email.size() < 320
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() < 50
+        && request.resource.data.date is string
+        && request.resource.data.time is string
+        && request.resource.data.guests is int
+        && request.resource.data.guests > 0
+        && request.resource.data.guests <= 50
+        && request.resource.data.table_size in ['small', 'medium', 'large']
+        && request.resource.data.status == 'pending'
+        && (!('notes' in request.resource.data)
+            || (request.resource.data.notes is string
+                && request.resource.data.notes.size() < 2000));
+
+      allow read: if isAdmin();
+
+      allow update, delete: if false;
+    }
+  }
+}

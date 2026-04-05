@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complete your Magic Shop reservation payment.">
+  <title>Payment — Magic Shop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg">
+    <header class="site-nav">
+      <a href="index.html">Magic Shop</a>
+      <nav class="links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="page2.html">Reserve</a>
+        <a href="admin.html" class="nav-admin">Admin</a>
+      </nav>
+    </header>
+    <h1 class="page-title">Pay now</h1>
+    <main>
+      <div class="card card--wide payment-wrap">
+        <p style="margin-top:0;color:var(--text-muted);">Scan the QR code to pay, then confirm below.</p>
+        <img src="qrcode.png" width="280" height="280" alt="Payment QR code" onerror="this.hidden=true;var f=document.getElementById('qr-fallback');if(f)f.hidden=false;">
+        <p id="qr-fallback" class="qr-fallback" hidden>Add a file named <strong>qrcode.png</strong> in this folder to show your payment QR code.</p>
+        <a class="btn" href="receved.html">Payment done</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
